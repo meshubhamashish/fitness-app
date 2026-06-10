@@ -1,7 +1,7 @@
 [
   {
     "id": "ac553011-56b0-4f0a-9783-4683bf9c1cb7",
-    "userId": "user-1",
+    "userId": "30e7a174-f664-405f-ab5b-70fa0b2f2c79",
     "date": "2026-06-10",
     "exerciseId": "ex-001",
     "exerciseName": "Jumping Jacks",
@@ -14,7 +14,7 @@
   },
   {
     "id": "ac27db0c-8aac-4362-96df-f6f4d7c4a447",
-    "userId": "user-1",
+    "userId": "30e7a174-f664-405f-ab5b-70fa0b2f2c79",
     "date": "2026-06-10",
     "exerciseId": "ex-004",
     "exerciseName": "Normal Walking (3-4 km/h)",
@@ -27,7 +27,7 @@
   },
   {
     "id": "a791b8c3-6e71-4d56-af2f-c076b9848a01",
-    "userId": "user-1",
+    "userId": "30e7a174-f664-405f-ab5b-70fa0b2f2c79",
     "date": "2026-06-10",
     "exerciseId": "ex-021",
     "exerciseName": "Squats",
@@ -40,7 +40,7 @@
   },
   {
     "id": "1b1def31-8c15-4742-85d3-865386304b5f",
-    "userId": "user-1",
+    "userId": "30e7a174-f664-405f-ab5b-70fa0b2f2c79",
     "date": "2026-06-10",
     "exerciseId": "ex-019",
     "exerciseName": "Push-ups",
@@ -53,7 +53,7 @@
   },
   {
     "id": "134de11a-f05f-4ad1-ae48-a89fcf7fa424",
-    "userId": "user-1",
+    "userId": "30e7a174-f664-405f-ab5b-70fa0b2f2c79",
     "date": "2026-06-10",
     "exerciseId": "ex-020",
     "exerciseName": "Pull-ups",

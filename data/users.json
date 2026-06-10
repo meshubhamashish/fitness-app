@@ -5,9 +5,31 @@
     "age": 35,
     "weight": 70,
     "height": 167,
-    "goalCalories": 2200,
+    "goalCalories": 2000,
     "email": "demo@fitness.app",
     "passwordHash": "55493c4fd96a4f0197023f588aa4d8355491c681d488388771b8b9882f7f15778dac116761a6a6b0814f5273ebf05663341084913358c1bd122701417627a74a",
     "salt": "8e51aa4c158b927ded022400b452e25b"
+  },
+  {
+    "id": "6d38d058-6097-4ab4-b405-16c18ff16602",
+    "email": "komal@fitness.com",
+    "passwordHash": "7719cf22c3a09ece242add71ab088708e2374927d2f5dfe2886f89b206273dd40bf933d73afed3e6128613fdff00dc8eadb6ae81236a6aa91304828deda9cf6d",
+    "salt": "d5212b426edff5d339a046b356d3c992",
+    "name": "Komal",
+    "age": 31,
+    "weight": 55,
+    "height": 162,
+    "goalCalories": 1800
+  },
+  {
+    "id": "30e7a174-f664-405f-ab5b-70fa0b2f2c79",
+    "email": "shubham@fitness.com",
+    "passwordHash": "90877deff1e337ac302956cf6268f451b1d3b599a796616f101f2852b3cb518c75cbc4e0488a84439022e0adcc7d744a4914ecae66d86f09c02c828095f61cf9",
+    "salt": "b387a4b5111e1ce50e33c13580fb03f8",
+    "name": "Shubham Ashish",
+    "age": 35,
+    "weight": 70,
+    "height": 167,
+    "goalCalories": 2050
   }
 ]
