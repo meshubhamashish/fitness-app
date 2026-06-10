@@ -1,0 +1,56 @@
+<div class="page">
+  <h1 class="page-title"><mat-icon class="accent-orange">sports_gymnastics</mat-icon> Exercise Library</h1>
+  <p class="page-subtitle">{{ exercises().length }} exercises to explore</p>
+
+  <mat-button-toggle-group
+    [value]="activeCategory()"
+    (change)="activeCategory.set($event.value)"
+    class="cat-tabs"
+  >
+    <mat-button-toggle *ngFor="let c of categories" [value]="c">{{ c }}</mat-button-toggle>
+  </mat-button-toggle-group>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Search exercises</mat-label>
+    <mat-icon matPrefix>search</mat-icon>
+    <input matInput [ngModel]="search()" (ngModelChange)="search.set($event)" placeholder="Search by name" />
+  </mat-form-field>
+
+  <div *ngIf="loading()" class="center-spinner">
+    <mat-progress-spinner mode="indeterminate" diameter="48" color="accent"></mat-progress-spinner>
+  </div>
+
+  <div *ngIf="!loading()" class="grid card-grid">
+    <mat-card *ngFor="let e of filtered()" class="ex-card">
+      <div class="ex-head">
+        <span class="ex-name">{{ e.name }}</span>
+        <span [class]="badgeClass(e.difficulty)">{{ e.difficulty }}</span>
+      </div>
+      <div class="muted ex-cat">{{ e.category }}</div>
+      <p class="ex-desc">{{ e.description }}</p>
+
+      <div class="ex-cal">
+        <mat-icon class="accent-orange">local_fire_department</mat-icon>
+        <strong>{{ e.caloriesPer30Min }}</strong> <span class="muted">kcal / 30 min</span>
+      </div>
+
+      <div class="ex-section">
+        <div class="ex-label">Muscles</div>
+        <mat-chip-set>
+          <mat-chip *ngFor="let m of e.musclesWorked">{{ m }}</mat-chip>
+        </mat-chip-set>
+      </div>
+
+      <div class="ex-section">
+        <div class="ex-label">Benefits</div>
+        <ul class="benefits">
+          <li *ngFor="let b of e.benefits">{{ b }}</li>
+        </ul>
+      </div>
+    </mat-card>
+  </div>
+
+  <div *ngIf="!loading() && filtered().length === 0" class="empty-state">
+    No exercises match your filter.
+  </div>
+</div>

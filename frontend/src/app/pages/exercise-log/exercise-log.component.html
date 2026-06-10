@@ -1,0 +1,94 @@
+<div class="page">
+  <h1 class="page-title"><mat-icon class="accent-orange">directions_run</mat-icon> Exercise Log</h1>
+  <p class="page-subtitle">Track your workouts · {{ today }}</p>
+
+  <!-- Total burned -->
+  <mat-card class="section-card burn-card">
+    <mat-card-content class="flex" style="justify-content: space-between;">
+      <div class="flex">
+        <mat-icon class="accent-orange" style="font-size:36px;height:36px;width:36px;">local_fire_department</mat-icon>
+        <div>
+          <div class="burn-value">{{ totalBurned() }} kcal</div>
+          <div class="muted">burned today · {{ entries().length }} sessions</div>
+        </div>
+      </div>
+      <div class="muted" *ngIf="user() as u">Using weight: {{ u.weight }} kg</div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Add exercise -->
+  <mat-card class="section-card">
+    <mat-card-header><mat-card-title>Add Exercise</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <mat-button-toggle-group
+        [value]="activeCategory()"
+        (change)="activeCategory.set($event.value)"
+        class="cat-tabs"
+      >
+        <mat-button-toggle *ngFor="let c of categories" [value]="c">{{ c }}</mat-button-toggle>
+      </mat-button-toggle-group>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Search exercises</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput [ngModel]="search()" (ngModelChange)="search.set($event)" placeholder="e.g. running, squats" />
+      </mat-form-field>
+
+      <div class="ex-picker" *ngIf="!selected()">
+        <button mat-stroked-button class="ex-chip" *ngFor="let e of filtered().slice(0, 24)" (click)="select(e)">
+          {{ e.name }} <span class="muted">· {{ e.caloriesPer30Min }} kcal/30m</span>
+        </button>
+        <div *ngIf="filtered().length === 0" class="empty-state">No exercises match your filter.</div>
+      </div>
+
+      <div *ngIf="selected() as ex" class="selected-box">
+        <div class="flex" style="justify-content: space-between;">
+          <div>
+            <strong>{{ ex.name }}</strong>
+            <div class="muted">{{ ex.category }} · MET {{ ex.metValue }} · {{ ex.difficulty }}</div>
+          </div>
+          <button mat-icon-button (click)="selected.set(null)"><mat-icon>close</mat-icon></button>
+        </div>
+
+        <mat-form-field appearance="outline" class="qty">
+          <mat-label>Duration (minutes)</mat-label>
+          <input matInput type="number" min="1" step="1" [(ngModel)]="duration" />
+        </mat-form-field>
+
+        <div class="preview">
+          <mat-icon class="accent-orange">local_fire_department</mat-icon>
+          <span class="accent-orange">{{ previewCalories() }} kcal</span>
+          <span class="muted">for {{ duration }} min</span>
+        </div>
+
+        <button mat-flat-button color="accent" (click)="add()">
+          <mat-icon>add</mat-icon> Log Exercise
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Today's sessions -->
+  <mat-card class="section-card">
+    <mat-card-header><mat-card-title>Today's Sessions ({{ entries().length }})</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <div *ngIf="loading()" class="center-spinner">
+        <mat-progress-spinner mode="indeterminate" diameter="40" color="accent"></mat-progress-spinner>
+      </div>
+      <div *ngIf="!loading() && entries().length === 0" class="empty-state">No workouts logged yet.</div>
+      <mat-list>
+        <mat-list-item *ngFor="let e of entries()">
+          <mat-icon matListItemIcon class="accent-orange">fitness_center</mat-icon>
+          <span matListItemTitle>{{ e.exerciseName }}</span>
+          <span matListItemLine class="muted">{{ e.durationMinutes }} min · {{ e.category }} · {{ e.weight }} kg</span>
+          <span matListItemMeta>
+            <span class="accent-orange">{{ e.caloriesBurned }} kcal</span>
+            <button mat-icon-button color="warn" (click)="remove(e)" matTooltip="Remove">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </span>
+        </mat-list-item>
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+</div>

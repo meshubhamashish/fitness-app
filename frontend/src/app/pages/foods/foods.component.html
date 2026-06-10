@@ -1,0 +1,39 @@
+<div class="page">
+  <div class="flex" style="justify-content: space-between; flex-wrap: wrap;">
+    <div>
+      <h1 class="page-title"><mat-icon class="accent-green">menu_book</mat-icon> Food Catalog</h1>
+      <p class="page-subtitle">{{ foods().length }} foods · search and add your own</p>
+    </div>
+    <button mat-flat-button color="primary" (click)="openAddDialog()">
+      <mat-icon>add</mat-icon> Add Custom Food
+    </button>
+  </div>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Search foods</mat-label>
+    <mat-icon matPrefix>search</mat-icon>
+    <input matInput [ngModel]="search()" (ngModelChange)="search.set($event)" placeholder="Search by name" />
+  </mat-form-field>
+
+  <div *ngIf="loading()" class="center-spinner">
+    <mat-progress-spinner mode="indeterminate" diameter="48" color="primary"></mat-progress-spinner>
+  </div>
+
+  <!-- Card grid -->
+  <div *ngIf="!loading()" class="grid card-grid">
+    <mat-card *ngFor="let f of filtered()" class="food-card">
+      <div class="food-name">{{ f.name }}</div>
+      <div class="food-cal accent-green">{{ f.calories }} <span class="muted">kcal</span></div>
+      <div class="macros">
+        <span><strong>{{ f.protein }}</strong>g<br /><span class="muted">Protein</span></span>
+        <span><strong>{{ f.carbs }}</strong>g<br /><span class="muted">Carbs</span></span>
+        <span><strong>{{ f.fat }}</strong>g<br /><span class="muted">Fat</span></span>
+      </div>
+      <div class="muted serving">{{ f.serving }}</div>
+    </mat-card>
+  </div>
+
+  <div *ngIf="!loading() && filtered().length === 0" class="empty-state">
+    No foods match "{{ search() }}".
+  </div>
+</div>

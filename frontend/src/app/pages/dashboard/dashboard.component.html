@@ -1,0 +1,121 @@
+<div class="page">
+  <h1 class="page-title"><mat-icon class="accent-green">dashboard</mat-icon> Dashboard</h1>
+  <p class="page-subtitle">Your daily overview · {{ today }}</p>
+
+  <div *ngIf="loading()" class="center-spinner">
+    <mat-progress-spinner mode="indeterminate" diameter="48" color="primary"></mat-progress-spinner>
+  </div>
+
+  <ng-container *ngIf="!loading() && summary() as s">
+    <!-- Status message -->
+    <mat-card class="section-card status-card">
+      <mat-card-content>
+        <span class="status-text">{{ s.status }}</span>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Top row: calorie ring + stat tiles -->
+    <div class="grid top-grid">
+      <mat-card class="ring-card">
+        <mat-card-header>
+          <mat-card-title>Calories</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="ring-wrap">
+            <canvas baseChart [data]="doughnutData" [options]="doughnutOptions" type="doughnut"></canvas>
+            <div class="ring-center">
+              <div class="net-value" [class.over]="s.netCalories > s.goalCalories">{{ s.netCalories }}</div>
+              <div class="net-label">net kcal</div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="grid stat-grid">
+        <mat-card class="stat-tile">
+          <mat-icon class="accent-green">restaurant</mat-icon>
+          <div class="stat-value">{{ s.caloriesConsumed }}</div>
+          <div class="stat-label">Consumed</div>
+        </mat-card>
+        <mat-card class="stat-tile">
+          <mat-icon class="accent-orange">local_fire_department</mat-icon>
+          <div class="stat-value">{{ s.caloriesBurned }}</div>
+          <div class="stat-label">Burned</div>
+        </mat-card>
+        <mat-card class="stat-tile">
+          <mat-icon style="color:#eab308;">flag</mat-icon>
+          <div class="stat-value">{{ s.goalCalories }}</div>
+          <div class="stat-label">Goal</div>
+        </mat-card>
+        <mat-card class="stat-tile">
+          <mat-icon style="color:#38bdf8;">trending_up</mat-icon>
+          <div class="stat-value">{{ goalPct() }}%</div>
+          <div class="stat-label">of Goal</div>
+        </mat-card>
+      </div>
+    </div>
+
+    <!-- Macros -->
+    <mat-card class="section-card">
+      <mat-card-header><mat-card-title>Macros</mat-card-title></mat-card-header>
+      <mat-card-content>
+        <div class="macro-row" *ngFor="let m of macros()">
+          <div class="macro-head">
+            <span>{{ m.label }}</span>
+            <span class="muted">{{ m.value }}g / {{ m.goal }}g</span>
+          </div>
+          <mat-progress-bar
+            mode="determinate"
+            [value]="macroPct(m)"
+            [ngStyle]="{ '--bar-color': m.color }"
+            class="macro-bar"
+          ></mat-progress-bar>
+        </div>
+        <div class="macro-row">
+          <div class="macro-head"><span>Fiber</span><span class="muted">{{ s.fiber }}g</span></div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Logs -->
+    <div class="grid log-grid">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Today's Food</mat-card-title>
+          <span class="spacer"></span>
+          <a mat-icon-button routerLink="/food-log"><mat-icon>add</mat-icon></a>
+        </mat-card-header>
+        <mat-card-content>
+          <div *ngIf="foods().length === 0" class="empty-state">No food logged yet.</div>
+          <mat-list>
+            <mat-list-item *ngFor="let f of foods()">
+              <mat-icon matListItemIcon class="accent-green">lunch_dining</mat-icon>
+              <span matListItemTitle>{{ f.foodName }}</span>
+              <span matListItemLine class="muted">{{ f.quantity }}× {{ f.serving }} · {{ f.protein }}g protein</span>
+              <span matListItemMeta class="accent-green">{{ f.calories }} kcal</span>
+            </mat-list-item>
+          </mat-list>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Today's Exercise</mat-card-title>
+          <span class="spacer"></span>
+          <a mat-icon-button routerLink="/exercise-log"><mat-icon>add</mat-icon></a>
+        </mat-card-header>
+        <mat-card-content>
+          <div *ngIf="exercises().length === 0" class="empty-state">No exercise logged yet.</div>
+          <mat-list>
+            <mat-list-item *ngFor="let e of exercises()">
+              <mat-icon matListItemIcon class="accent-orange">directions_run</mat-icon>
+              <span matListItemTitle>{{ e.exerciseName }}</span>
+              <span matListItemLine class="muted">{{ e.durationMinutes }} min · {{ e.category }}</span>
+              <span matListItemMeta class="accent-orange">{{ e.caloriesBurned }} kcal</span>
+            </mat-list-item>
+          </mat-list>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </ng-container>
+</div>

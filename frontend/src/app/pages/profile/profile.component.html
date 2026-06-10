@@ -1,0 +1,67 @@
+<div class="page">
+  <h1 class="page-title"><mat-icon class="accent-green">person</mat-icon> Profile</h1>
+  <p class="page-subtitle">Set your details — used for calorie burn & goals</p>
+
+  <div *ngIf="loading()" class="center-spinner">
+    <mat-progress-spinner mode="indeterminate" diameter="48" color="primary"></mat-progress-spinner>
+  </div>
+
+  <div *ngIf="!loading()" class="grid profile-grid">
+    <mat-card>
+      <mat-card-header><mat-card-title>Your Details</mat-card-title></mat-card-header>
+      <mat-card-content>
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Email</mat-label>
+          <input matInput [value]="profile().email" disabled />
+          <mat-icon matPrefix>mail</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Name</mat-label>
+          <input matInput [ngModel]="profile().name" (ngModelChange)="update('name', $event)" />
+        </mat-form-field>
+
+        <div class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>Age</mat-label>
+            <input matInput type="number" [ngModel]="profile().age" (ngModelChange)="update('age', +$event)" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Weight (kg)</mat-label>
+            <input matInput type="number" [ngModel]="profile().weight" (ngModelChange)="update('weight', +$event)" />
+          </mat-form-field>
+        </div>
+
+        <div class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>Height (cm)</mat-label>
+            <input matInput type="number" [ngModel]="profile().height" (ngModelChange)="update('height', +$event)" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Daily Calorie Goal</mat-label>
+            <input matInput type="number" [ngModel]="profile().goalCalories" (ngModelChange)="update('goalCalories', +$event)" />
+          </mat-form-field>
+        </div>
+
+        <button mat-flat-button color="primary" (click)="save()" [disabled]="saving()">
+          <mat-icon>save</mat-icon> {{ saving() ? 'Saving…' : 'Save Profile' }}
+        </button>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="bmi-card">
+      <mat-card-header><mat-card-title>Body Mass Index</mat-card-title></mat-card-header>
+      <mat-card-content class="bmi-content">
+        <div class="bmi-value" [ngStyle]="{ color: bmiCategory().color }">{{ bmi() || '—' }}</div>
+        <div class="bmi-cat" [ngStyle]="{ color: bmiCategory().color }">{{ bmiCategory().label }}</div>
+        <div class="bmi-scale">
+          <span class="seg under">&lt;18.5</span>
+          <span class="seg normal">18.5–25</span>
+          <span class="seg over">25–30</span>
+          <span class="seg obese">30+</span>
+        </div>
+        <p class="muted goal-note">Daily goal: {{ profile().goalCalories }} kcal</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "user-1",
+    "name": "SHUBHAM ASHISH",
+    "age": 35,
+    "weight": 70,
+    "height": 167,
+    "goalCalories": 2200,
+    "email": "demo@fitness.app",
+    "passwordHash": "55493c4fd96a4f0197023f588aa4d8355491c681d488388771b8b9882f7f15778dac116761a6a6b0814f5273ebf05663341084913358c1bd122701417627a74a",
+    "salt": "8e51aa4c158b927ded022400b452e25b"
+  }
+]

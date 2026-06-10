@@ -1,0 +1,67 @@
+[
+  {
+    "id": "ac553011-56b0-4f0a-9783-4683bf9c1cb7",
+    "userId": "user-1",
+    "date": "2026-06-10",
+    "exerciseId": "ex-001",
+    "exerciseName": "Jumping Jacks",
+    "category": "Cardio",
+    "durationMinutes": 20,
+    "weight": 70,
+    "metValue": 8,
+    "caloriesBurned": 187,
+    "createdAt": "2026-06-10T08:31:47.838Z"
+  },
+  {
+    "id": "ac27db0c-8aac-4362-96df-f6f4d7c4a447",
+    "userId": "user-1",
+    "date": "2026-06-10",
+    "exerciseId": "ex-004",
+    "exerciseName": "Normal Walking (3-4 km/h)",
+    "category": "Cardio",
+    "durationMinutes": 20,
+    "weight": 70,
+    "metValue": 3,
+    "caloriesBurned": 70,
+    "createdAt": "2026-06-10T08:32:27.205Z"
+  },
+  {
+    "id": "a791b8c3-6e71-4d56-af2f-c076b9848a01",
+    "userId": "user-1",
+    "date": "2026-06-10",
+    "exerciseId": "ex-021",
+    "exerciseName": "Squats",
+    "category": "Strength",
+    "durationMinutes": 5,
+    "weight": 70,
+    "metValue": 5,
+    "caloriesBurned": 29,
+    "createdAt": "2026-06-10T08:33:00.294Z"
+  },
+  {
+    "id": "1b1def31-8c15-4742-85d3-865386304b5f",
+    "userId": "user-1",
+    "date": "2026-06-10",
+    "exerciseId": "ex-019",
+    "exerciseName": "Push-ups",
+    "category": "Strength",
+    "durationMinutes": 1,
+    "weight": 70,
+    "metValue": 3.8,
+    "caloriesBurned": 4,
+    "createdAt": "2026-06-10T09:49:29.146Z"
+  },
+  {
+    "id": "134de11a-f05f-4ad1-ae48-a89fcf7fa424",
+    "userId": "user-1",
+    "date": "2026-06-10",
+    "exerciseId": "ex-020",
+    "exerciseName": "Pull-ups",
+    "category": "Strength",
+    "durationMinutes": 1,
+    "weight": 70,
+    "metValue": 5,
+    "caloriesBurned": 6,
+    "createdAt": "2026-06-10T09:49:45.529Z"
+  }
+]

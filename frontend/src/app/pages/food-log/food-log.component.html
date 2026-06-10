@@ -1,0 +1,108 @@
+<div class="page">
+  <h1 class="page-title"><mat-icon class="accent-green">restaurant</mat-icon> Food Log</h1>
+  <p class="page-subtitle">Log what you eat today · {{ today }}</p>
+
+  <!-- Totals bar -->
+  <div class="grid totals-grid">
+    <mat-card class="total-tile">
+      <div class="total-value accent-green">{{ totals().calories | number: '1.0-0' }}</div>
+      <div class="total-label">Calories</div>
+    </mat-card>
+    <mat-card class="total-tile">
+      <div class="total-value">{{ totals().protein | number: '1.0-1' }}g</div>
+      <div class="total-label">Protein</div>
+    </mat-card>
+    <mat-card class="total-tile">
+      <div class="total-value">{{ totals().carbs | number: '1.0-1' }}g</div>
+      <div class="total-label">Carbs</div>
+    </mat-card>
+    <mat-card class="total-tile">
+      <div class="total-value">{{ totals().fat | number: '1.0-1' }}g</div>
+      <div class="total-label">Fat</div>
+    </mat-card>
+  </div>
+
+  <!-- Add entry -->
+  <mat-card class="section-card">
+    <mat-card-header><mat-card-title>Add Food</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Search foods</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input
+          matInput
+          [ngModel]="search()"
+          (ngModelChange)="search.set($event)"
+          placeholder="e.g. chicken, rice, banana"
+        />
+      </mat-form-field>
+
+      <div class="food-picker" *ngIf="!selectedFood()">
+        <button
+          mat-stroked-button
+          class="food-chip"
+          *ngFor="let f of filteredFoods().slice(0, 24)"
+          (click)="selectFood(f)"
+        >
+          {{ f.name }} <span class="muted">· {{ f.calories }} kcal</span>
+        </button>
+        <div *ngIf="filteredFoods().length === 0" class="empty-state">No foods match "{{ search() }}".</div>
+      </div>
+
+      <!-- Selected food + quantity -->
+      <div *ngIf="selectedFood() as f" class="selected-box">
+        <div class="flex" style="justify-content: space-between;">
+          <div>
+            <strong>{{ f.name }}</strong>
+            <div class="muted">Serving: {{ f.serving }}</div>
+          </div>
+          <button mat-icon-button (click)="selectedFood.set(null)"><mat-icon>close</mat-icon></button>
+        </div>
+
+        <mat-form-field appearance="outline" class="qty">
+          <mat-label>Quantity (× serving)</mat-label>
+          <input matInput type="number" min="0.25" step="0.25" [(ngModel)]="quantity" />
+        </mat-form-field>
+
+        <div class="preview">
+          <span class="accent-green">{{ preview('calories') }} kcal</span>
+          <span>P {{ preview('protein') }}g</span>
+          <span>C {{ preview('carbs') }}g</span>
+          <span>F {{ preview('fat') }}g</span>
+        </div>
+
+        <button mat-flat-button color="primary" (click)="add()">
+          <mat-icon>add</mat-icon> Log Food
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Today's entries -->
+  <mat-card class="section-card">
+    <mat-card-header><mat-card-title>Today's Entries ({{ entries().length }})</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <div *ngIf="loading()" class="center-spinner">
+        <mat-progress-spinner mode="indeterminate" diameter="40" color="primary"></mat-progress-spinner>
+      </div>
+      <div *ngIf="!loading() && entries().length === 0" class="empty-state">
+        Nothing logged yet — search above to add your first meal.
+      </div>
+      <mat-list>
+        <mat-list-item *ngFor="let e of entries()">
+          <mat-icon matListItemIcon class="accent-green">lunch_dining</mat-icon>
+          <span matListItemTitle>{{ e.foodName }}</span>
+          <span matListItemLine class="muted">
+            {{ e.quantity }}× {{ e.serving }} · P {{ e.protein }}g · C {{ e.carbs }}g · F {{ e.fat }}g
+          </span>
+          <span matListItemMeta>
+            <span class="accent-green">{{ e.calories }} kcal</span>
+            <button mat-icon-button color="warn" (click)="remove(e)" matTooltip="Remove">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </span>
+        </mat-list-item>
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+</div>

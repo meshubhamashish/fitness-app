@@ -1,0 +1,32 @@
+.full {
+  width: 100%;
+}
+
+.card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.food-card {
+  padding: 16px;
+}
+.food-name {
+  font-weight: 600;
+  min-height: 42px;
+}
+.food-cal {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 6px 0;
+}
+.macros {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  padding-top: 10px;
+}
+.serving {
+  margin-top: 10px;
+  font-size: 0.8rem;
+}

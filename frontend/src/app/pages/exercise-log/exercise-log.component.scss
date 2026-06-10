@@ -1,0 +1,54 @@
+.burn-card {
+  background: linear-gradient(90deg, rgba(249, 115, 22, 0.12), rgba(15, 23, 42, 0)) !important;
+  border: 1px solid rgba(249, 115, 22, 0.25);
+}
+.burn-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.cat-tabs {
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.full {
+  width: 100%;
+}
+
+.ex-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 230px;
+  overflow-y: auto;
+}
+.ex-chip {
+  border-color: rgba(148, 163, 184, 0.25) !important;
+  text-align: left;
+}
+
+.selected-box {
+  border: 1px solid rgba(249, 115, 22, 0.3);
+  border-radius: 12px;
+  padding: 16px;
+  background: rgba(249, 115, 22, 0.06);
+}
+.qty {
+  width: 220px;
+  margin-top: 12px;
+}
+.preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 16px;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+[matListItemMeta] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

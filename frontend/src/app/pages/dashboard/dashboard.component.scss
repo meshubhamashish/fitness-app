@@ -1,0 +1,103 @@
+.status-card {
+  background: linear-gradient(90deg, rgba(34, 197, 94, 0.12), rgba(249, 115, 22, 0.1)) !important;
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+.status-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.top-grid {
+  grid-template-columns: 1fr 1.4fr;
+}
+@media (max-width: 800px) {
+  .top-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ring-card .ring-wrap {
+  position: relative;
+  height: 220px;
+}
+.ring-center {
+  position: absolute;
+  top: 45%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+.net-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--green);
+}
+.net-value.over {
+  color: var(--orange);
+}
+.net-label {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.stat-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  text-align: center;
+}
+.stat-tile mat-icon {
+  font-size: 30px;
+  height: 30px;
+  width: 30px;
+  margin-bottom: 6px;
+}
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.stat-label {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.macro-row {
+  margin-bottom: 14px;
+}
+.macro-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.macro-bar ::ng-deep .mdc-linear-progress__bar-inner {
+  border-color: var(--bar-color) !important;
+}
+.macro-bar ::ng-deep .mdc-linear-progress__buffer-bar {
+  background: rgba(148, 163, 184, 0.15);
+}
+
+.log-grid {
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 800px) {
+  .log-grid,
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .log-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+mat-card-header {
+  display: flex;
+  align-items: center;
+}

@@ -1,0 +1,61 @@
+.profile-grid {
+  grid-template-columns: 1.4fr 1fr;
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.full {
+  width: 100%;
+}
+.row {
+  display: flex;
+  gap: 12px;
+}
+.row mat-form-field {
+  flex: 1;
+}
+
+.bmi-card .bmi-content {
+  text-align: center;
+  padding: 12px 0;
+}
+.bmi-value {
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.bmi-cat {
+  font-weight: 600;
+  margin: 6px 0 18px;
+}
+.bmi-scale {
+  display: flex;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 0.7rem;
+}
+.bmi-scale .seg {
+  flex: 1;
+  padding: 6px 2px;
+  color: #0f172a;
+  font-weight: 600;
+}
+.seg.under {
+  background: #38bdf8;
+}
+.seg.normal {
+  background: #22c55e;
+}
+.seg.over {
+  background: #f97316;
+}
+.seg.obese {
+  background: #ef4444;
+}
+.goal-note {
+  margin-top: 18px;
+}
