@@ -8,6 +8,7 @@ import { ExerciseLogModule } from './exercise-log/exercise-log.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
+import { DailyMetricsModule } from './daily-metrics/daily-metrics.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { AuthModule } from './auth/auth.module';
     FoodLogModule,
     ExerciseLogModule,
     DashboardModule,
+    DailyMetricsModule,
   ],
 })
 export class AppModule {}

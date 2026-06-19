@@ -1,6 +1,13 @@
 <div class="page">
-  <h1 class="page-title"><mat-icon class="accent-green">restaurant</mat-icon> Food Log</h1>
-  <p class="page-subtitle">Log what you eat today · {{ today }}</p>
+  <div class="dashboard-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:16px;">
+    <div>
+      <h1 class="page-title"><mat-icon class="accent-green">restaurant</mat-icon> Food Log</h1>
+      <p class="page-subtitle" style="margin: 0;">Log what you eat on {{ selectedDate() }}</p>
+    </div>
+    <div class="date-navigator" style="display:flex; align-items:center; gap:8px; background:var(--navy-light); padding:6px 14px; border-radius:20px; border:1px solid rgba(148, 163, 184, 0.12);">
+      <input type="date" [ngModel]="selectedDate()" (ngModelChange)="selectedDate.set($event); load()" class="date-input" style="background:transparent; border:none; color:#ffffff; font-family:inherit; font-weight:600; outline:none; cursor:pointer;" />
+    </div>
+  </div>
 
   <!-- Totals bar -->
   <div class="grid totals-grid">
@@ -80,7 +87,7 @@
 
   <!-- Today's entries -->
   <mat-card class="section-card">
-    <mat-card-header><mat-card-title>Today's Entries ({{ entries().length }})</mat-card-title></mat-card-header>
+    <mat-card-header><mat-card-title>Logged Entries ({{ entries().length }})</mat-card-title></mat-card-header>
     <mat-card-content>
       <div *ngIf="loading()" class="center-spinner">
         <mat-progress-spinner mode="indeterminate" diameter="40" color="primary"></mat-progress-spinner>

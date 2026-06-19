@@ -1,6 +1,13 @@
 <div class="page">
-  <h1 class="page-title"><mat-icon class="accent-orange">directions_run</mat-icon> Exercise Log</h1>
-  <p class="page-subtitle">Track your workouts · {{ today }}</p>
+  <div class="dashboard-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:16px;">
+    <div>
+      <h1 class="page-title"><mat-icon class="accent-orange">directions_run</mat-icon> Exercise Log</h1>
+      <p class="page-subtitle" style="margin: 0;">Track your workouts on {{ selectedDate() }}</p>
+    </div>
+    <div class="date-navigator" style="display:flex; align-items:center; gap:8px; background:var(--navy-light); padding:6px 14px; border-radius:20px; border:1px solid rgba(148, 163, 184, 0.12);">
+      <input type="date" [ngModel]="selectedDate()" (ngModelChange)="selectedDate.set($event); load()" class="date-input" style="background:transparent; border:none; color:#ffffff; font-family:inherit; font-weight:600; outline:none; cursor:pointer;" />
+    </div>
+  </div>
 
   <!-- Total burned -->
   <mat-card class="section-card burn-card">
@@ -9,7 +16,7 @@
         <mat-icon class="accent-orange" style="font-size:36px;height:36px;width:36px;">local_fire_department</mat-icon>
         <div>
           <div class="burn-value">{{ totalBurned() }} kcal</div>
-          <div class="muted">burned today · {{ entries().length }} sessions</div>
+          <div class="muted">burned on this day · {{ entries().length }} sessions</div>
         </div>
       </div>
       <div class="muted" *ngIf="user() as u">Using weight: {{ u.weight }} kg</div>
@@ -70,7 +77,7 @@
 
   <!-- Today's sessions -->
   <mat-card class="section-card">
-    <mat-card-header><mat-card-title>Today's Sessions ({{ entries().length }})</mat-card-title></mat-card-header>
+    <mat-card-header><mat-card-title>Logged Sessions ({{ entries().length }})</mat-card-title></mat-card-header>
     <mat-card-content>
       <div *ngIf="loading()" class="center-spinner">
         <mat-progress-spinner mode="indeterminate" diameter="40" color="accent"></mat-progress-spinner>

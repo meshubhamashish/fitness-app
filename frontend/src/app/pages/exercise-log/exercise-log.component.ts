@@ -1,6 +1,7 @@
 import { Component, OnInit, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -39,7 +40,7 @@ export class ExerciseLogComponent implements OnInit {
   exercises = signal<Exercise[]>([]);
   entries = signal<ExerciseLogEntry[]>([]);
   user = signal<User | null>(null);
-  today = this.api.today();
+  selectedDate = signal(this.api.today());
 
   categories = ['All', 'Cardio', 'Strength', 'Flexibility', 'Sports'];
   activeCategory = signal('All');
@@ -65,17 +66,27 @@ export class ExerciseLogComponent implements OnInit {
   constructor(
     private api: ApiService,
     private notify: NotifyService,
+    private route: ActivatedRoute,
   ) {}
 
   ngOnInit(): void {
-    this.load();
+    this.route.queryParams.subscribe((params) => {
+      const qDate = params['date'];
+      if (qDate) {
+        this.selectedDate.set(qDate);
+      } else {
+        this.selectedDate.set(this.api.today());
+      }
+      this.load();
+    });
   }
 
   load(): void {
+    const date = this.selectedDate();
     this.loading.set(true);
     forkJoin({
       exercises: this.api.getExercises(),
-      entries: this.api.getExerciseLog(this.today),
+      entries: this.api.getExerciseLog(date),
       user: this.api.getUser(),
     }).subscribe({
       next: ({ exercises, entries, user }) => {
@@ -89,6 +100,14 @@ export class ExerciseLogComponent implements OnInit {
         this.loading.set(false);
       },
     });
+  }
+
+  onDateChange(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.value) {
+      this.selectedDate.set(input.value);
+      this.load();
+    }
   }
 
   select(ex: Exercise): void {
@@ -111,7 +130,7 @@ export class ExerciseLogComponent implements OnInit {
       .logExercise({
         exerciseId: ex.id,
         durationMinutes: this.duration,
-        date: this.today,
+        date: this.selectedDate(),
       })
       .subscribe({
         next: (entry) => {

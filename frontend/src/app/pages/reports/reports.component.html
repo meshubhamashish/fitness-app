@@ -1,0 +1,133 @@
+<div class="page">
+  <div class="reports-header">
+    <div>
+      <h1 class="page-title"><mat-icon style="color: #38bdf8;">assessment</mat-icon> Activity Reports</h1>
+      <p class="page-subtitle">Track your performance and trends over time</p>
+    </div>
+
+    <mat-button-toggle-group
+      [value]="range()"
+      (change)="onRangeChange($event.value)"
+      class="range-toggle"
+    >
+      <mat-button-toggle value="week">Week</mat-button-toggle>
+      <mat-button-toggle value="month">Month</mat-button-toggle>
+      <mat-button-toggle value="year">Year</mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+
+  <div *ngIf="loading()" class="center-spinner">
+    <mat-progress-spinner mode="indeterminate" diameter="48" color="primary"></mat-progress-spinner>
+  </div>
+
+  <ng-container *ngIf="!loading() && report() as rep">
+    <!-- Stat Summary Grid -->
+    <div class="grid summary-grid">
+      <!-- Calories Summary -->
+      <mat-card class="stat-card">
+        <mat-card-header>
+          <mat-icon style="color: #22c55e;">restaurant</mat-icon>
+          <span class="stat-title">Avg Calories Intake</span>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="stat-value">{{ rep.summary.avgCaloriesConsumed | number: '1.0-0' }} kcal</div>
+          <div class="stat-meta">Total: {{ rep.summary.totalCaloriesConsumed | number: '1.0-0' }} kcal</div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="stat-card">
+        <mat-card-header>
+          <mat-icon style="color: #f97316;">local_fire_department</mat-icon>
+          <span class="stat-title">Avg Calories Burned</span>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="stat-value">{{ rep.summary.avgCaloriesBurned | number: '1.0-0' }} kcal</div>
+          <div class="stat-meta">Total: {{ rep.summary.totalCaloriesBurned | number: '1.0-0' }} kcal</div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Sleep Summary -->
+      <mat-card class="stat-card">
+        <mat-card-header>
+          <mat-icon style="color: #a855f7;">bedtime</mat-icon>
+          <span class="stat-title">Avg Sleep Duration</span>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="stat-value">{{ rep.summary.avgSleepHours | number: '1.0-1' }} hrs</div>
+          <div class="stat-meta">Daily Target: 8 hrs</div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Water Summary -->
+      <mat-card class="stat-card">
+        <mat-card-header>
+          <mat-icon style="color: #38bdf8;">local_drink</mat-icon>
+          <span class="stat-title">Avg Water Intake</span>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="stat-value">{{ rep.summary.avgWaterIntake | number: '1.0-0' }} ml</div>
+          <div class="stat-meta">Daily Target: 2000 ml</div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Weight Trend Summary -->
+      <mat-card class="stat-card trend-card">
+        <mat-card-header>
+          <mat-icon style="color: #fb7185;">scale</mat-icon>
+          <span class="stat-title">Weight Progression</span>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="stat-value">{{ rep.summary.endWeight | number: '1.0-1' }} kg</div>
+          <div class="trend-meta flex" style="gap: 6px; margin-top: 6px;">
+            <div class="trend-badge" [ngClass]="trendClass()">
+              <mat-icon>{{ trendIcon() }}</mat-icon>
+              <span>{{ trendMessage() }}</span>
+            </div>
+            <span class="muted" style="font-size: 0.8rem; line-height: 28px;">
+              Start: {{ rep.summary.startWeight }} kg
+            </span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="grid charts-grid">
+      <!-- Calories Consumed vs Burned -->
+      <mat-card class="chart-card">
+        <mat-card-header>
+          <mat-card-title>Calories intake vs. burned</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-wrap">
+            <canvas baseChart [data]="calorieData" [options]="calorieOptions" type="bar"></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Sleep vs Water Intake -->
+      <mat-card class="chart-card">
+        <mat-card-header>
+          <mat-card-title>Sleep duration & Hydration</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-wrap">
+            <canvas baseChart [data]="metricsData" [options]="metricsOptions" type="line"></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Weight History -->
+      <mat-card class="chart-card full-width-chart">
+        <mat-card-header>
+          <mat-card-title>Body weight progression</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-wrap">
+            <canvas baseChart [data]="weightData" [options]="weightOptions" type="line"></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </ng-container>
+</div>

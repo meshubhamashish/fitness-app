@@ -69,5 +69,14 @@ export const routes: Routes = [
         (m) => m.ProfileComponent,
       ),
   },
+  {
+    path: 'reports',
+    title: 'Activity Reports | Fitness Tracker',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/reports/reports.component').then(
+        (m) => m.ReportsComponent,
+      ),
+  },
   { path: '**', redirectTo: 'dashboard' },
 ];

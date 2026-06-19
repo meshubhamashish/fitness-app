@@ -1,0 +1,142 @@
+[
+  {
+    "id": "2d5a01a4-042a-45ac-9d01-be09956ee574",
+    "userId": "30e7a174-f664-405f-ab5b-70fa0b2f2c79",
+    "date": "2026-06-10",
+    "waterIntake": 1250,
+    "sleepHours": 0
+  },
+  {
+    "id": "9f0633a0-0a48-4743-b18e-77db423eda67",
+    "userId": "6d38d058-6097-4ab4-b405-16c18ff16602",
+    "date": "2026-06-10",
+    "waterIntake": 1750,
+    "sleepHours": 0
+  },
+  {
+    "id": "5a3374c9-7114-4fb1-a0c0-e38f8febf73f",
+    "userId": "30e7a174-f664-405f-ab5b-70fa0b2f2c79",
+    "date": "2026-06-09",
+    "waterIntake": 1500,
+    "sleepHours": 8
+  },
+  {
+    "id": "05fd1e8a-5cc4-4b3d-bdb7-acb64af25dcd",
+    "userId": "6d38d058-6097-4ab4-b405-16c18ff16602",
+    "date": "2026-06-09",
+    "waterIntake": 1750,
+    "sleepHours": 8
+  },
+  {
+    "id": "8a892df6-ced1-4cef-baa7-ebc1487498bc",
+    "userId": "6d38d058-6097-4ab4-b405-16c18ff16602",
+    "date": "2026-06-01",
+    "waterIntake": 1750,
+    "sleepHours": 8
+  },
+  {
+    "id": "a6ee9965-1f0c-4088-adb9-39a3705099f3",
+    "userId": "6d38d058-6097-4ab4-b405-16c18ff16602",
+    "date": "2026-06-02",
+    "waterIntake": 1750,
+    "sleepHours": 8
+  },
+  {
+    "id": "3984c09a-2723-4ac6-afe8-4c5a1dd72bb6",
+    "userId": "6d38d058-6097-4ab4-b405-16c18ff16602",
+    "date": "2026-06-03",
+    "waterIntake": 1750,
+    "sleepHours": 8
+  },
+  {
+    "id": "b09bbbe8-605a-4e80-9d1a-dc2aa6fc0551",
+    "userId": "6d38d058-6097-4ab4-b405-16c18ff16602",
+    "date": "2026-06-04",
+    "waterIntake": 1750,
+    "sleepHours": 8
+  },
+  {
+    "id": "f931e504-d414-40b4-9761-be8362956161",
+    "userId": "6d38d058-6097-4ab4-b405-16c18ff16602",
+    "date": "2026-06-05",
+    "waterIntake": 1750,
+    "sleepHours": 8
+  },
+  {
+    "id": "4d581e18-78ee-47bf-8fe1-9d570211b0cb",
+    "userId": "6d38d058-6097-4ab4-b405-16c18ff16602",
+    "date": "2026-06-06",
+    "waterIntake": 1750,
+    "sleepHours": 8
+  },
+  {
+    "id": "91d9012a-a75e-41d4-83b0-08bc7d64cbfd",
+    "userId": "6d38d058-6097-4ab4-b405-16c18ff16602",
+    "date": "2026-06-07",
+    "waterIntake": 1750,
+    "sleepHours": 8
+  },
+  {
+    "id": "5cf882f0-6eea-4c51-adba-f698b0cdf6dc",
+    "userId": "6d38d058-6097-4ab4-b405-16c18ff16602",
+    "date": "2026-06-08",
+    "waterIntake": 1750,
+    "sleepHours": 8
+  },
+  {
+    "id": "a56f1e65-4a84-48b2-a378-01afe9a53081",
+    "userId": "30e7a174-f664-405f-ab5b-70fa0b2f2c79",
+    "date": "2026-06-01",
+    "waterIntake": 1500,
+    "sleepHours": 8
+  },
+  {
+    "id": "b9142665-2a63-4cee-845e-52b4bf2ce491",
+    "userId": "30e7a174-f664-405f-ab5b-70fa0b2f2c79",
+    "date": "2026-06-02",
+    "waterIntake": 1500,
+    "sleepHours": 8
+  },
+  {
+    "id": "b5684c75-4189-42ef-a403-1e1edeb1b307",
+    "userId": "30e7a174-f664-405f-ab5b-70fa0b2f2c79",
+    "date": "2026-06-03",
+    "waterIntake": 1500,
+    "sleepHours": 8
+  },
+  {
+    "id": "15f177f8-801b-42a4-bf38-47ce8b7e2f66",
+    "userId": "30e7a174-f664-405f-ab5b-70fa0b2f2c79",
+    "date": "2026-06-04",
+    "waterIntake": 1500,
+    "sleepHours": 8
+  },
+  {
+    "id": "b296a443-fe63-4f5a-b530-741982f61e0e",
+    "userId": "30e7a174-f664-405f-ab5b-70fa0b2f2c79",
+    "date": "2026-06-05",
+    "waterIntake": 1500,
+    "sleepHours": 8
+  },
+  {
+    "id": "20d0cb14-5824-4cd1-b254-79843b264a69",
+    "userId": "30e7a174-f664-405f-ab5b-70fa0b2f2c79",
+    "date": "2026-06-06",
+    "waterIntake": 1500,
+    "sleepHours": 8
+  },
+  {
+    "id": "239b468b-eab0-449a-a2ce-c828909bbc0e",
+    "userId": "30e7a174-f664-405f-ab5b-70fa0b2f2c79",
+    "date": "2026-06-07",
+    "waterIntake": 1500,
+    "sleepHours": 8
+  },
+  {
+    "id": "c2286889-858c-47df-b6f1-24966e4206ef",
+    "userId": "30e7a174-f664-405f-ab5b-70fa0b2f2c79",
+    "date": "2026-06-08",
+    "waterIntake": 1500,
+    "sleepHours": 8
+  }
+]

@@ -10,4 +10,14 @@ export class DashboardController {
   summary(@Query('userId') userId?: string, @Query('date') date?: string) {
     return this.dashboardService.summary(userId, date);
   }
+
+  // GET /dashboard/report?userId=&range=&date=YYYY-MM-DD
+  @Get('report')
+  report(
+    @Query('userId') userId?: string,
+    @Query('range') range?: string,
+    @Query('date') date?: string,
+  ) {
+    return this.dashboardService.report(userId, range, date);
+  }
 }

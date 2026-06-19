@@ -77,4 +77,49 @@ export interface DashboardSummary {
   exerciseSessions: number;
   foodEntries: number;
   status: string;
+  waterIntake?: number;
+  sleepHours?: number;
+  weight?: number;
+  weightTrend?: 'gaining' | 'losing' | 'stable' | 'insufficient_data';
+  weightTrendMessage?: string;
+}
+
+export interface DailyMetrics {
+  id: string;
+  userId: string;
+  date: string;
+  waterIntake: number;
+  sleepHours: number;
+  weight?: number;
+}
+
+export interface ReportDataPoint {
+  label: string;
+  caloriesConsumed: number;
+  caloriesBurned: number;
+  netCalories: number;
+  waterIntake: number;
+  sleepHours: number;
+  weight: number;
+}
+
+export interface ActivityReport {
+  range: 'week' | 'month' | 'year';
+  startDate: string;
+  endDate: string;
+  points: ReportDataPoint[];
+  summary: {
+    totalCaloriesConsumed: number;
+    totalCaloriesBurned: number;
+    avgCaloriesConsumed: number;
+    avgCaloriesBurned: number;
+    avgNetCalories: number;
+    avgWaterIntake: number;
+    avgSleepHours: number;
+    startWeight: number;
+    endWeight: number;
+    weightChange: number;
+    weightTrend: 'gaining' | 'losing' | 'stable' | 'insufficient_data';
+    weightTrendMessage: string;
+  };
 }

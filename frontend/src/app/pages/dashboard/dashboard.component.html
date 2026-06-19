@@ -1,6 +1,24 @@
 <div class="page">
-  <h1 class="page-title"><mat-icon class="accent-green">dashboard</mat-icon> Dashboard</h1>
-  <p class="page-subtitle">Your daily overview · {{ today }}</p>
+  <div class="dashboard-header">
+    <div>
+      <h1 class="page-title"><mat-icon class="accent-green">dashboard</mat-icon> Dashboard</h1>
+      <p class="page-subtitle">Your daily overview · {{ selectedDate() }}</p>
+    </div>
+
+    <div class="date-navigator">
+      <button mat-icon-button (click)="changeDate(-1)" aria-label="Previous day">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <input type="date" [ngModel]="selectedDate()" (ngModelChange)="selectedDate.set($event); load()"
+        class="date-input" />
+      <button mat-icon-button (click)="changeDate(1)" aria-label="Next day">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+      <button mat-stroked-button (click)="setToday()" [disabled]="isToday()" class="today-btn">
+        Today
+      </button>
+    </div>
+  </div>
 
   <div *ngIf="loading()" class="center-spinner">
     <mat-progress-spinner mode="indeterminate" diameter="48" color="primary"></mat-progress-spinner>
@@ -15,7 +33,7 @@
     </mat-card>
 
     <!-- Top row: calorie ring + stat tiles -->
-    <div class="grid top-grid">
+    <div class="section-card grid top-grid">
       <mat-card class="ring-card">
         <mat-card-header>
           <mat-card-title>Calories</mat-card-title>
@@ -64,15 +82,83 @@
             <span>{{ m.label }}</span>
             <span class="muted">{{ m.value }}g / {{ m.goal }}g</span>
           </div>
-          <mat-progress-bar
-            mode="determinate"
-            [value]="macroPct(m)"
-            [ngStyle]="{ '--bar-color': m.color }"
-            class="macro-bar"
-          ></mat-progress-bar>
+          <mat-progress-bar mode="determinate" [value]="macroPct(m)" [ngStyle]="{ '--bar-color': m.color }"
+            class="macro-bar"></mat-progress-bar>
         </div>
         <div class="macro-row">
           <div class="macro-head"><span>Fiber</span><span class="muted">{{ s.fiber }}g</span></div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Daily Tracking -->
+    <mat-card class="section-card">
+      <mat-card-header>
+        <mat-card-title>Daily Tracking</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="metrics-grid">
+          <!-- Water -->
+          <div class="metric-item">
+            <div class="metric-title">
+              <mat-icon style="color: #38bdf8;">local_drink</mat-icon>
+              <span>Water Intake</span>
+            </div>
+            <div class="metric-value">
+              <span class="value-num">{{ s.waterIntake || 0 }}</span>
+              <span class="value-unit">ml / 2000ml</span>
+            </div>
+            <div class="metric-controls">
+              <button mat-stroked-button (click)="addWater(-250)">-250</button>
+              <button mat-stroked-button (click)="addWater(250)">+250</button>
+              <button mat-stroked-button (click)="addWater(500)">+500</button>
+            </div>
+            <mat-progress-bar mode="determinate" [value]="waterPct(s.waterIntake || 0)"
+              class="metric-progress water-progress"></mat-progress-bar>
+          </div>
+
+          <!-- Sleep -->
+          <div class="metric-item">
+            <div class="metric-title">
+              <mat-icon style="color: #a855f7;">bedtime</mat-icon>
+              <span>Sleep Duration</span>
+            </div>
+            <div class="metric-value">
+              <span class="value-num">{{ s.sleepHours || 0 }}</span>
+              <span class="value-unit">hours / 8h</span>
+            </div>
+            <div class="metric-controls sleep-input-controls">
+              <button mat-icon-button (click)="addSleep(-0.5)"><mat-icon>remove</mat-icon></button>
+              <input type="number" step="0.5" min="0" max="24" [ngModel]="s.sleepHours || 0"
+                (ngModelChange)="updateSleep($event)" class="num-input" />
+              <button mat-icon-button (click)="addSleep(0.5)"><mat-icon>add</mat-icon></button>
+            </div>
+            <mat-progress-bar mode="determinate" [value]="sleepPct(s.sleepHours || 0)"
+              class="metric-progress sleep-progress"></mat-progress-bar>
+          </div>
+
+          <!-- Weight -->
+          <div class="metric-item">
+            <div class="metric-title">
+              <mat-icon style="color: #fb7185;">scale</mat-icon>
+              <span>Body Weight</span>
+            </div>
+            <div class="metric-value">
+              <span class="value-num">{{ s.weight || 70 }}</span>
+              <span class="value-unit">kg</span>
+            </div>
+            <div class="metric-controls weight-input-controls">
+              <button mat-icon-button (click)="addWeight(-0.1)"><mat-icon>remove</mat-icon></button>
+              <input type="number" step="0.1" min="1" max="500" [ngModel]="s.weight || 70"
+                (ngModelChange)="updateWeight($event)" class="num-input" />
+              <button mat-icon-button (click)="addWeight(0.1)"><mat-icon>add</mat-icon></button>
+            </div>
+
+            <div class="trend-badge" [ngClass]="trendClass()">
+              <mat-icon>{{ trendIcon() }}</mat-icon>
+              <span>{{ trendMessage() }}</span>
+            </div>
+          </div>
         </div>
       </mat-card-content>
     </mat-card>
@@ -81,9 +167,11 @@
     <div class="grid log-grid">
       <mat-card>
         <mat-card-header>
-          <mat-card-title>Today's Food</mat-card-title>
+          <mat-card-title>{{ isToday() ? "Today's Food" : "Logged Food" }}</mat-card-title>
           <span class="spacer"></span>
-          <a mat-icon-button routerLink="/food-log"><mat-icon>add</mat-icon></a>
+          <a mat-icon-button [routerLink]="['/food-log']" [queryParams]="{ date: selectedDate() }">
+            <mat-icon>add</mat-icon>
+          </a>
         </mat-card-header>
         <mat-card-content>
           <div *ngIf="foods().length === 0" class="empty-state">No food logged yet.</div>
@@ -100,9 +188,11 @@
 
       <mat-card>
         <mat-card-header>
-          <mat-card-title>Today's Exercise</mat-card-title>
+          <mat-card-title>{{ isToday() ? "Today's Exercise" : "Logged Exercise" }}</mat-card-title>
           <span class="spacer"></span>
-          <a mat-icon-button routerLink="/exercise-log"><mat-icon>add</mat-icon></a>
+          <a mat-icon-button [routerLink]="['/exercise-log']" [queryParams]="{ date: selectedDate() }">
+            <mat-icon>add</mat-icon>
+          </a>
         </mat-card-header>
         <mat-card-content>
           <div *ngIf="exercises().length === 0" class="empty-state">No exercise logged yet.</div>

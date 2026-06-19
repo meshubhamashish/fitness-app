@@ -1,6 +1,7 @@
 import { Component, OnInit, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -40,7 +41,7 @@ export class FoodLogComponent implements OnInit {
   loading = signal(true);
   foods = signal<Food[]>([]);
   entries = signal<FoodLogEntry[]>([]);
-  today = this.api.today();
+  selectedDate = signal(this.api.today());
 
   search = signal('');
   selectedFood = signal<Food | null>(null);
@@ -68,17 +69,27 @@ export class FoodLogComponent implements OnInit {
   constructor(
     private api: ApiService,
     private notify: NotifyService,
+    private route: ActivatedRoute,
   ) {}
 
   ngOnInit(): void {
-    this.load();
+    this.route.queryParams.subscribe((params) => {
+      const qDate = params['date'];
+      if (qDate) {
+        this.selectedDate.set(qDate);
+      } else {
+        this.selectedDate.set(this.api.today());
+      }
+      this.load();
+    });
   }
 
   load(): void {
+    const date = this.selectedDate();
     this.loading.set(true);
     forkJoin({
       foods: this.api.getFoods(),
-      entries: this.api.getFoodLog(this.today),
+      entries: this.api.getFoodLog(date),
     }).subscribe({
       next: ({ foods, entries }) => {
         this.foods.set(foods);
@@ -90,6 +101,14 @@ export class FoodLogComponent implements OnInit {
         this.loading.set(false);
       },
     });
+  }
+
+  onDateChange(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.value) {
+      this.selectedDate.set(input.value);
+      this.load();
+    }
   }
 
   selectFood(food: Food): void {
@@ -108,7 +127,7 @@ export class FoodLogComponent implements OnInit {
     const f = this.selectedFood();
     if (!f || this.quantity <= 0) return;
     this.api
-      .logFood({ foodId: f.id, quantity: this.quantity, date: this.today })
+      .logFood({ foodId: f.id, quantity: this.quantity, date: this.selectedDate() })
       .subscribe({
         next: (entry) => {
           this.entries.update((list) => [...list, entry]);

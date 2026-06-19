@@ -121,6 +121,7 @@ export class AppComponent {
     { path: '/dashboard', label: 'Dashboard', icon: 'dashboard' },
     { path: '/food-log', label: 'Food Log', icon: 'restaurant' },
     { path: '/exercise-log', label: 'Exercise Log', icon: 'directions_run' },
+    { path: '/reports', label: 'Activity Reports', icon: 'bar_chart' },
     { path: '/foods', label: 'Food Catalog', icon: 'menu_book' },
     { path: '/exercises', label: 'Exercise Library', icon: 'sports_gymnastics' },
     { path: '/profile', label: 'Profile', icon: 'person' },

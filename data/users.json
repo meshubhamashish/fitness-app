@@ -1,16 +1,5 @@
 [
   {
-    "id": "user-1",
-    "name": "SHUBHAM ASHISH",
-    "age": 35,
-    "weight": 70,
-    "height": 167,
-    "goalCalories": 2000,
-    "email": "demo@fitness.app",
-    "passwordHash": "55493c4fd96a4f0197023f588aa4d8355491c681d488388771b8b9882f7f15778dac116761a6a6b0814f5273ebf05663341084913358c1bd122701417627a74a",
-    "salt": "8e51aa4c158b927ded022400b452e25b"
-  },
-  {
     "id": "6d38d058-6097-4ab4-b405-16c18ff16602",
     "email": "komal@fitness.com",
     "passwordHash": "7719cf22c3a09ece242add71ab088708e2374927d2f5dfe2886f89b206273dd40bf933d73afed3e6128613fdff00dc8eadb6ae81236a6aa91304828deda9cf6d",
@@ -31,5 +20,16 @@
     "weight": 70,
     "height": 167,
     "goalCalories": 2050
+  },
+  {
+    "id": "user-1",
+    "email": "demo@fitness.app",
+    "passwordHash": "605ea7c43c464f319715441025afeac3893eabf9ae4fb30efee88fee8b0f967f168cbee6845660b59d44e6f575027ecac96e808aeeaac481c84df5b2656b5b17",
+    "salt": "433707be21117d0a90b860f6e0f2aae6",
+    "name": "Demo User",
+    "age": 28,
+    "weight": 70,
+    "height": 175,
+    "goalCalories": 2200
   }
 ]

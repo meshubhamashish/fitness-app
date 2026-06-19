@@ -8,6 +8,8 @@ import {
   Food,
   FoodLogEntry,
   User,
+  DailyMetrics,
+  ActivityReport,
 } from '../models/models';
 import { AuthService } from './auth.service';
 
@@ -112,5 +114,28 @@ export class ApiService {
     return this.http.get<DashboardSummary>(`${BASE}/dashboard/summary`, {
       params,
     });
+  }
+
+  // ---- Daily Metrics ----
+  updateDailyMetrics(payload: {
+    date: string;
+    waterIntake?: number;
+    sleepHours?: number;
+    weight?: number;
+    userId?: string;
+  }): Observable<DailyMetrics> {
+    return this.http.post<DailyMetrics>(`${BASE}/daily-metrics`, {
+      userId: this.uid(),
+      ...payload,
+    });
+  }
+
+  // ---- Activity Reports ----
+  getActivityReport(range: string, date: string, userId = this.uid()): Observable<ActivityReport> {
+    const params = new HttpParams()
+      .set('userId', userId)
+      .set('range', range)
+      .set('date', date);
+    return this.http.get<ActivityReport>(`${BASE}/dashboard/report`, { params });
   }
 }
